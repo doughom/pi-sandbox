@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: .devcontainer/
+    schedule:
+      interval: weekly
+      day: sunday
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: docker
+    directory: sandbox/
+    schedule:
+      interval: weekly
+      day: sunday
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: npm
+    directory: sandbox/
+    schedule:
+      interval: weekly
+      day: sunday
+    cooldown:
+      default-days: 7
+      semver-major-days: 30

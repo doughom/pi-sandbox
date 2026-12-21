@@ -3,6 +3,7 @@ schemaVersion: "3"
 kind: workload
 displayName: Pi
 description: Pi Coding Agent
+dockerfile: Dockerfile
 
 provides: ["pi@1.0.0"]
 
