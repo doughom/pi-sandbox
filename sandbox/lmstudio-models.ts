@@ -1,4 +1,6 @@
 import type { ExtensionAPI, ProviderModelConfig } from "@earendil-works/pi-coding-agent";
+import type { ModelThinkingLevel } from "@earendil-works/pi-ai";
+
 
 export default function (pi: ExtensionAPI) {
   pi.on("session_start", async (event, ctx) => {
@@ -15,15 +17,43 @@ export default function (pi: ExtensionAPI) {
             contextLength = model.loaded_instances[0].config.context_length;
           }
 
-          models.push({
+          const config: ProviderModelConfig = {
             id: model.key,
             name: model.display_name,
-            reasoning: true,
+            reasoning: model.capabilities.reasoning != null,
             contextWindow: contextLength,
             maxTokens: contextLength / 2,
             input: ["text"],
-            cost: {input: 1, output: 1, cacheRead: 1, cacheWrite: 1}
-          });
+            cost: { input: 1, output: 1, cacheRead: 1, cacheWrite: 1 }
+          };
+
+          if (config.reasoning) {
+            const map: Record<ModelThinkingLevel, string | null> = {
+              off: null,
+              minimal: null,
+              low: null,
+              medium: null,
+              high: null,
+              xhigh: null,
+              max: null
+            };
+
+            for (const level of model.capabilities.reasoning.allowed_options) {
+              if (level in map) {
+                map[level as ModelThinkingLevel] = level;
+              }
+              if (level == "on") {
+                map.medium = "medium";
+              }
+              if (level == "off") {
+                map.off = "none"
+              }
+            }
+
+            config.thinkingLevelMap = map;
+          }
+
+          models.push(config);
         }
       }
 
