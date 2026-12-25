@@ -1,11 +1,11 @@
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ProviderModelConfig } from "@earendil-works/pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
   pi.on("session_start", async (event, ctx) => {
     const response = await fetch("http://host.docker.internal:1234/api/v1/models");
     if (response.ok) {
       const data = await response.json();
-      const models = []
+      const models: ProviderModelConfig[] = []
 
       for (const model of data.models) {
         if (model.type == "llm") {
@@ -21,8 +21,8 @@ export default function (pi: ExtensionAPI) {
             reasoning: true,
             contextWindow: contextLength,
             maxTokens: contextLength / 2,
-            input: "text",
-            cost: 1
+            input: ["text"],
+            cost: {input: 1, output: 1, cacheRead: 1, cacheWrite: 1}
           });
         }
       }
