@@ -38,16 +38,19 @@ export default function (pi: ExtensionAPI) {
               max: null
             };
 
-            for (const level of model.capabilities.reasoning.allowed_options) {
+            const allowedLevels: string[] = model.capabilities.reasoning.allowed_options;
+            for (const level of allowedLevels) {
               if (level in map) {
                 map[level as ModelThinkingLevel] = level;
               }
-              if (level == "on") {
-                map.medium = "medium";
-              }
+
               if (level == "off") {
-                map.off = "none"
+                map.off = "none";
               }
+            }
+
+            if (allowedLevels.includes("on")) {
+              map.high = "high";
             }
 
             config.thinkingLevelMap = map;
