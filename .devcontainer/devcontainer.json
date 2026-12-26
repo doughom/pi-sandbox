@@ -1,13 +1,12 @@
 {
 	"image": "ghcr.io/doughom/devcontainer:latest@sha256:fdbea514b71b2983cfe800f1a3444858beccddb937a94fa8ebfdb81a2e723b69",
-	"postCreateCommand": "sudo chown -R vscode:vscode /workspaces/; npm install",
-	"remoteEnv": {
-		"PATH": "${containerWorkspaceFolder}/node_modules/.bin:${containerEnv:PATH}"
-	},
+	"postCreateCommand": "sudo chown -R vscode:vscode /workspaces/; npm --prefix sandbox install",
 	"mounts": [
-		"source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+		"source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/sandbox/node_modules,type=volume"
 	],
 	"features": {
-		"ghcr.io/doughom/features/node:1": {}
+		"ghcr.io/doughom/features/node:1": {
+			"version": "24.24.0"
+		}
 	}
 }
