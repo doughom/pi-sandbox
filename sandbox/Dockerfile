@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # https://hub.docker.com/layers/astral/uv/latest
-FROM astral/uv:latest@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff AS uv
+FROM astral/uv:latest@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS node
 WORKDIR /node
