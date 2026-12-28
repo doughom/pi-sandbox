@@ -10,12 +10,12 @@ RUN ./node-download.sh
 
 FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 COPY --from=uv /uv /uvx /usr/local/bin/
-COPY cmd.sh package.json package-lock.json /
 COPY --from=node /node/extracted /usr/local/
+COPY cmd.sh microsoft.gpg microsoft.list package.json package-lock.json /
 
 RUN mkdir -p /etc/skel/.pi/agent/extensions/
 COPY --chmod=u=rwX,go=rX agent /etc/skel/.pi/agent/
-RUN --mount=type=bind,source=node-install.sh,target=/node-install.sh /node-install.sh
+RUN --mount=type=bind,source=install.sh,target=/install.sh /install.sh
 
 ENV UV_PROJECT_ENVIRONMENT=/home/agent/.cache/venv
 USER agent
