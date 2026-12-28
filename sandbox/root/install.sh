@@ -7,11 +7,13 @@ apt install --update --yes --no-install-recommends \
     git \
     libatomic1 \
     nano \
-    ripgrep
+    ripgrep \
+    sudo
 rm -rf /var/lib/apt/lists/*
 
 mv /microsoft.gpg /usr/share/keyrings/
 mv /microsoft.list /etc/apt/sources.list.d/
+mv /sbx-install-sudoers /etc/sudoers.d/sbx-install
 
 useradd --uid 1000 --shell /bin/bash --create-home agent
 
