@@ -32,7 +32,7 @@ jobs:
 
       - name: Get pi version
         id: version
-        run: echo "version=$(jq -r '.version' sandbox/package.json)" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(jq -r '.dependencies."@earendil-works/pi-coding-agent"' sandbox/root/package.json)" >> "$GITHUB_OUTPUT"
 
       - name: Install Docker Sandbox
         run: |
