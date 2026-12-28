@@ -11,6 +11,7 @@ apt install --update --yes --no-install-recommends \
     sudo
 rm -rf /var/lib/apt/lists/*
 
+mv /apt-retry /etc/apt/apt.conf.d/
 mv /microsoft.gpg /usr/share/keyrings/
 mv /microsoft.list /etc/apt/sources.list.d/
 mv /sbx-install-sudoers /etc/sudoers.d/sbx-install

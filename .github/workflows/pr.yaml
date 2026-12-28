@@ -37,4 +37,9 @@ jobs:
         with:
           context: sandbox
           file: sandbox/pi.yaml
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
+          load: true
+          tags: pi-sandbox
+
+      - name: Test sandbox
+        run: docker container run --rm pi-sandbox /test.sh
