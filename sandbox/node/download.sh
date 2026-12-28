@@ -14,7 +14,7 @@ curl --retry 3 -LO "https://nodejs.org/dist/v$nodeVersion/node-v$nodeVersion-lin
 curl --retry 3 -LO "https://nodejs.org/dist/v$nodeVersion/SHASUMS256.txt.asc"
 
 # Keyring source: https://raw.githubusercontent.com/nodejs/release-keys/refs/heads/main/gpg/pubring.kbx
-gpgv --keyring="/node/node-pubring.kbx" --output SHA256SUMS <SHASUMS256.txt.asc
+gpgv --keyring="/pubring.kbx" --output SHA256SUMS <SHASUMS256.txt.asc
 archive=$(sha256sum --check --ignore-missing SHA256SUMS | sed -e "s/: OK$//g")
 
 tar xf "$archive"

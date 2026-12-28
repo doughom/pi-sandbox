@@ -25,3 +25,4 @@ ln -s /usr/local/lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cl
 ln -s /usr/local/lib/node_modules/@earendil-works/pi-ai/dist/cli.js /usr/local/bin/pi-ai
 cd -
 rm -rf "$tempDir"
+rm /install.sh
