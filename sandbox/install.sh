@@ -10,6 +10,9 @@ apt install --update --yes --no-install-recommends \
     ripgrep
 rm -rf /var/lib/apt/lists/*
 
+mv /microsoft.gpg /usr/share/keyrings/
+mv /microsoft.list /etc/apt/sources.list.d/
+
 useradd --uid 1000 --shell /bin/bash --create-home agent
 
 # Install pi globally using lockfile
