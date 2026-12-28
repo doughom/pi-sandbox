@@ -1,0 +1,3 @@
+Cmnd_Alias APT_GET = /usr/bin/apt
+Cmnd_Alias RM_SUDOERS = /usr/bin/rm /etc/sudoers.d/sbx-install
+agent ALL=(root) NOPASSWD: APT_GET, RM_SUDOERS

@@ -17,7 +17,7 @@ updates:
       default-days: 7
 
   - package-ecosystem: npm
-    directory: sandbox/
+    directory: sandbox/root
     schedule:
       interval: weekly
       day: sunday

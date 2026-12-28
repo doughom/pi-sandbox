@@ -16,7 +16,7 @@ capabilities:
         - env:
             - UV_PROJECT_ENVIRONMENT
             - WORKSPACE_DIR
-          command: cd "$WORKSPACE_DIR"; if [ -f .sbx/install.sh ]; then .sbx/install.sh; fi
+          command: /sbx-install.sh
           user: agent
 
       startup:
@@ -31,12 +31,12 @@ capabilities:
       install:
         allow:
           - hosts:
+              - deb.debian.org
+              - packages.microsoft.com
+              - registry.npmjs.org
               - pypi.org
               - files.pythonhosted.org
               - registry.npmjs.org
-            methods:
-              - GET
-              - HEAD
 
       runtime:
         allow:

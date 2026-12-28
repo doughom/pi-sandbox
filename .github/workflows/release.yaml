@@ -32,13 +32,7 @@ jobs:
 
       - name: Get pi version
         id: version
-        run: echo "version=$(jq -r '.version' sandbox/package.json)" >> "$GITHUB_OUTPUT"
-
-      - name: Install Docker Sandbox
-        run: |
-          sudo cp .github/apt/docker.asc /etc/apt/keyrings/
-          sudo cp .github/apt/docker.sources /etc/apt/sources.list.d/
-          sudo apt install --update --yes --no-install-recommends docker-sbx
+        run: echo "version=$(jq -r '.dependencies."@earendil-works/pi-coding-agent"' sandbox/root/package.json)" >> "$GITHUB_OUTPUT"
 
       - name: GHCR login
         uses: docker/login-action@af1e73f918a031802d376d3c8bbc3fe56130a9b0 # v4.4.0
