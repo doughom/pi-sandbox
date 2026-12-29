@@ -24,7 +24,7 @@ export default function (pi: ExtensionAPI) {
             contextWindow: contextLength,
             maxTokens: contextLength / 2,
             input: ["text"],
-            cost: { input: 1, output: 1, cacheRead: 1, cacheWrite: 1 }
+            cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 }
           };
 
           if (config.reasoning) {
