@@ -6,3 +6,4 @@ if [ -f "$activate" ]; then
 fi
 
 pi "$@"
+exec bash -i
