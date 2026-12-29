@@ -34,6 +34,7 @@ capabilities:
               - deb.debian.org
               - packages.microsoft.com
               - github.com
+              - release-assets.githubusercontent.com
               - registry.npmjs.org
               - pypi.org
               - files.pythonhosted.org
