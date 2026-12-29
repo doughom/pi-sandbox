@@ -33,6 +33,7 @@ capabilities:
           - hosts:
               - deb.debian.org
               - packages.microsoft.com
+              - github.com
               - registry.npmjs.org
               - pypi.org
               - files.pythonhosted.org
